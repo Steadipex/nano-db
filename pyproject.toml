@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nanodb-educational"
+version = "1.0.0"
+description = "A from-scratch relational database engine with B+ tree indexes and WAL recovery"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+nanodb = "nanodb.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["nanodb*"]

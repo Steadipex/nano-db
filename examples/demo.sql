@@ -1,0 +1,20 @@
+-- Run in a new database directory: python -m nanodb demo_data -f examples/demo.sql
+CREATE TABLE students (id INTEGER PRIMARY KEY, name TEXT NOT NULL, department TEXT, cgpa REAL);
+CREATE TABLE courses (id INTEGER PRIMARY KEY, title TEXT NOT NULL);
+CREATE TABLE enrollments (student_id INTEGER, course_id INTEGER, marks INTEGER);
+BEGIN;
+INSERT INTO students VALUES (1,'Aarav','CSE',9.1),(2,'Meera','ECE',8.7),(3,'Ishaan','CSE',9.4),(4,'Diya','CSE',8.2);
+INSERT INTO courses VALUES (10,'Database Systems'),(20,'Computer Networks');
+INSERT INTO enrollments VALUES (1,10,92),(2,10,85),(3,20,97),(4,20,80);
+COMMIT;
+CREATE INDEX idx_cgpa ON students(cgpa);
+EXPLAIN SELECT name,cgpa FROM students WHERE cgpa >= 9.0;
+SELECT name,cgpa FROM students WHERE cgpa >= 9.0 ORDER BY cgpa DESC;
+SELECT department, COUNT(*) AS students, AVG(cgpa) AS average FROM students GROUP BY department ORDER BY average DESC;
+SELECT students.name,courses.title,enrollments.marks FROM students JOIN enrollments ON students.id = enrollments.student_id JOIN courses ON enrollments.course_id = courses.id ORDER BY enrollments.marks DESC;
+BEGIN;
+UPDATE students SET cgpa = 10.0 WHERE id = 1;
+SELECT name,cgpa FROM students WHERE id=1;
+ROLLBACK;
+SELECT name,cgpa FROM students WHERE id=1;
+CHECKPOINT;

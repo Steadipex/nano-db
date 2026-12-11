@@ -1,0 +1,12 @@
+{
+  "rows": 20000,
+  "queries_per_mode": 100,
+  "seed": 42,
+  "insert_and_commit_seconds": 0.2412,
+  "index_creation_seconds": 0.1486,
+  "median_scan_ms": 12.59957,
+  "median_index_ms": 0.02633,
+  "median_speedup": 478.6,
+  "scan_candidate_rows": 20000,
+  "indexed_candidate_rows": 1
+}
